@@ -34,8 +34,6 @@ public class User {
 
     private Boolean etat ;
 
-    private Boolean verfication ;
-
     @Size(max=150)
     private String adresse;
     private Date date = new Date();
@@ -136,13 +134,6 @@ public class User {
         return genre;
     }
 
-    public Boolean getVerfication() {
-        return verfication;
-    }
-
-    public void setVerfication(Boolean verfication) {
-        this.verfication = verfication;
-    }
 
     public void setEtat(Boolean etat) {
         this.etat = etat;

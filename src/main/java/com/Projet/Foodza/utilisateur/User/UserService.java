@@ -67,7 +67,9 @@ public class UserService implements ServiceUtilisateur {
     @Override
     public ResponseEntity<?> authenticateUser(LoginRequest loginRequest) {
         try {
-            Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getTelephoneOrEmail(), loginRequest.getPassword()));
+            Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
+                    loginRequest.getTelephoneOrEmail(),
+                    loginRequest.getPassword()));
             SecurityContextHolder.getContext().setAuthentication(authentication);
 
             UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
@@ -85,8 +87,6 @@ public class UserService implements ServiceUtilisateur {
             List<String> roles = userDetails.getAuthorities().stream()
                     .map(item -> item.getAuthority())
                     .collect(Collectors.toList());
-
-//            List<String> specialites = userDetails.getSpecialites();
 
             UserInfoResponse userInfoResponse = new UserInfoResponse(
                     userDetails.getId(),
@@ -238,6 +238,7 @@ public class UserService implements ServiceUtilisateur {
 
             // Get the user corresponding to this email
             Optional<User> userOptional = userRepository.findByEmail(email);
+
 
             if (userOptional.isPresent()) {
                 User user = userOptional.get();

@@ -17,7 +17,6 @@ public interface RestaurantService {
 
     List<Map<String, Object>> getRestaurantlByUser();
 
-
     List<Map<String, Object>> getRestaurantByUser();
 
     Object Ajouter(String nom, String adresse, String horaires ); // requette parme LA METHODE PERMETTANT D'AJOUTER UN restaurant
