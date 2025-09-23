@@ -14,16 +14,17 @@ public interface MenusService {
 
     Menus Modifier(Menus menus);   // LA METHODE PERMETTANT DE MODIFIER UN menus
 
-    MessageResponse modifierProjetInformatique(
+    MessageResponse modifierMenu(
             Long id,
             String titre,
-            String description);
+            String description,
+            Restaurant restaurant
+    );
 
 
     List<Menus> Afficher();       // LA METHODE PERMETTANT D'AFFICHER LES menus
 
     Menus AfficherParId(Long id);
     Object Ajouter(Menus menus); // LA METHODE PERMETTANT D'AJOUTER UN Menus
-
-    MessageResponse modifierMenus(Long id, String titre, String description);
+    MessageResponse modifierMenus(Long id, String titre, String description, Restaurant restaurant);
 }

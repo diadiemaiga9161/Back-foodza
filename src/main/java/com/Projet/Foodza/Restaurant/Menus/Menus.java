@@ -24,7 +24,7 @@ public class Menus {
     private String titre;
     private String description;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "id_restaurant")
     private Restaurant restaurant;
 

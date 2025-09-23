@@ -32,8 +32,6 @@ public class Restaurant {
     @JoinColumn(name = "id_utilisateur")
     private User user;
 
-//    @OneToMany
-//    @JoinColumn(name = "id_menus")
-//    private Menus menus;
+
 
 }
